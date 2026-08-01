@@ -2,11 +2,17 @@
   "version": 2,
   "builds": [
     { "src": "api/server.js", "use": "@vercel/node" },
-    { "src": "projects/kasimshah.com/admin/**", "use": "@vercel/static" }
+    { "src": "projects/kasimshah.com/admin/**", "use": "@vercel/static" },
+    { "src": "projects/dashboard.kasimshah.com/index.html", "use": "@vercel/static" },
+    { "src": "projects/dashboard.kasimshah.com/site.css", "use": "@vercel/static" },
+    { "src": "projects/dashboard.kasimshah.com/site.js", "use": "@vercel/static" }
   ],
   "routes": [
     { "src": "/api/(.*)", "dest": "api/server.js" },
     { "src": "/admin/(.*)", "dest": "projects/kasimshah.com/admin/$1" },
+    { "src": "/site.css", "dest": "projects/dashboard.kasimshah.com/site.css" },
+    { "src": "/site.js", "dest": "projects/dashboard.kasimshah.com/site.js" },
+    { "src": "/", "dest": "projects/dashboard.kasimshah.com/index.html" },
     { "src": "/projects/(.*)", "dest": "api/server.js" }
   ]
 }
